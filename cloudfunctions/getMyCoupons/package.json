@@ -1,0 +1,7 @@
+{
+  "name": "getMyCoupons",
+  "version": "1.0.0",
+  "description": "我的优惠券",
+  "main": "index.js",
+  "dependencies": {}
+}

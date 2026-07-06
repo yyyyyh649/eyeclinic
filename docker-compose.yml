@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  eyeclinic-docs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: eyeclinic-docs:latest
+    container_name: eyeclinic-docs
+    ports:
+      - "8080:80"
+    restart: unless-stopped

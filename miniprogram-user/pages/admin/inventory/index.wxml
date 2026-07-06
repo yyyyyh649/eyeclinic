@@ -1,0 +1,42 @@
+﻿<view class="card">
+  <text class="title">库存列表</text>
+  <view class="empty-tip" wx:if="{{list.length === 0}}">暂无库存数据</view>
+  <block wx:for="{{list}}" wx:key="_id">
+    <view class="item {{selectedSkuId === item._id ? 'selected' : ''}}" data-id="{{item._id}}" bindtap="selectSku">
+      <view>
+        <text class="item-name">{{item.name}}</text>
+        <text class="item-sub">{{item.category}}</text>
+      </view>
+      <view class="item-right">
+        <text class="stock-qty {{item.stock_qty <= 5 ? 'warn' : ''}}">剩余 {{item.stock_qty}}</text>
+        <text class="selected-tag" wx:if="{{selectedSkuId === item._id}}">✓</text>
+      </view>
+    </view>
+  </block>
+</view>
+
+<view class="card" wx:if="{{selectedSkuId}}">
+  <text class="title">出入库操作</text>
+  <input type="number" placeholder="数量" bindinput="onQtyInput" value="{{qty}}" class="input" />
+  <input placeholder="备注（可选）" bindinput="onRemarkInput" value="{{remark}}" class="input" style="margin-top:12rpx;" />
+  <view class="btn-row">
+    <button class="btn-in" bindtap="stockIn">入库</button>
+    <button class="btn-out" bindtap="stockOut">出库</button>
+  </view>
+</view>
+
+<view class="card">
+  <text class="title">出入库记录</text>
+  <view class="empty-tip" wx:if="{{logs.length === 0}}">暂无记录</view>
+  <block wx:for="{{logs}}" wx:key="_id">
+    <view class="item">
+      <view>
+        <text class="item-name">{{item.type === 'in' ? '入库' : '出库'}} {{item.qty}}</text>
+        <text class="item-sub">{{item.created_at}} | {{item.remark || '无备注'}}</text>
+      </view>
+      <text class="log-qty {{item.type === 'in' ? 'in' : 'out'}}">{{item.type === 'in' ? '+' : '-'}}{{item.qty}}</text>
+    </view>
+  </block>
+</view>
+
+<role-tabbar></role-tabbar>

@@ -1,0 +1,42 @@
+﻿<view class="card">
+  <text class="title">门店信息</text>
+  <view class="form-item">
+    <text class="form-label">门店名称</text>
+    <input class="form-input" placeholder="请输入门店名称" value="{{storeName}}" bindinput="onStoreNameInput" />
+  </view>
+  <view class="form-item">
+    <text class="form-label">门店地址</text>
+    <input class="form-input" placeholder="请输入门店地址" value="{{storeAddress}}" bindinput="onStoreAddressInput" />
+  </view>
+  <button class="btn-primary" bindtap="saveSettings" disabled="{{saving}}">
+    {{saving ? '保存中...' : '保存设置'}}
+  </button>
+</view>
+
+<view class="card">
+  <text class="title">员工列表</text>
+  <view class="empty-tip" wx:if="{{staffList.length === 0}}">暂无员工数据</view>
+  <block wx:for="{{staffList}}" wx:key="_id">
+    <view class="staff-item">
+      <view>
+        <text class="staff-name">{{item.name}}</text>
+        <text class="staff-role">{{item.role === 'manager' ? '管理员' : (item.role === 'owner' ? '店主' : '店员')}}</text>
+      </view>
+      <text class="staff-commission">提成 {{(item.commission_rate || 0) * 100}}%</text>
+    </view>
+  </block>
+</view>
+
+<view class="card">
+  <text class="title">系统工具</text>
+  <view class="tool-item" bindtap="goSelfCheck">
+    <text class="tool-icon">🔧</text>
+    <view>
+      <text class="tool-name">一键自检</text>
+      <text class="tool-desc">检测所有云函数是否正常部署</text>
+    </view>
+    <text class="tool-arrow">›</text>
+  </view>
+</view>
+
+<role-tabbar></role-tabbar>

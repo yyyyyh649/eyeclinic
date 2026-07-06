@@ -1,0 +1,74 @@
+﻿<view class="page">
+  <swiper class="banner" autoplay circular indicator-dots>
+    <swiper-item><view class="slide">专业眼视光服务</view></swiper-item>
+    <swiper-item><view class="slide">双门店共享会员积分</view></swiper-item>
+    <swiper-item><view class="slide">AR 试镜 · 近视模拟 · 一键预约</view></swiper-item>
+  </swiper>
+
+  <view class="card quick-grid">
+    <navigator url="/pages/appointment/index" class="quick-item">
+      <text class="quick-icon">📅</text>
+      <text class="quick-label">门店预约</text>
+    </navigator>
+    <navigator url="/pages/archive/index" class="quick-item">
+      <text class="quick-icon">📋</text>
+      <text class="quick-label">验光档案</text>
+    </navigator>
+    <navigator url="/pages/ar-tryon/index" class="quick-item">
+      <text class="quick-icon">👓</text>
+      <text class="quick-label">AR 试镜</text>
+    </navigator>
+    <navigator url="/pages/products/index" class="quick-item">
+      <text class="quick-icon">🛍️</text>
+      <text class="quick-label">商品浏览</text>
+    </navigator>
+    <navigator url="/pages/vision-sim/index" class="quick-item">
+      <text class="quick-icon">🔍</text>
+      <text class="quick-label">近视模拟</text>
+    </navigator>
+    <navigator url="/pages/lottery/index" class="quick-item">
+      <text class="quick-icon">🎁</text>
+      <text class="quick-label">每日抽奖</text>
+    </navigator>
+    <navigator url="/pages/qrcode/index" class="quick-item">
+      <text class="quick-icon">💳</text>
+      <text class="quick-label">付款码</text>
+    </navigator>
+    <navigator url="/pages/faq/index" class="quick-item">
+      <text class="quick-icon">❓</text>
+      <text class="quick-label">常见问题</text>
+    </navigator>
+  </view>
+
+  <view class="card member-box">
+    <text class="label">我的会员</text>
+    <view class="member-row">
+      <view class="member-item">
+        <text class="member-val">{{member.levelText}}</text>
+        <text class="member-key">会员等级</text>
+      </view>
+      <view class="member-divider"></view>
+      <view class="member-item">
+        <text class="member-val">{{member.points}}</text>
+        <text class="member-key">积分</text>
+      </view>
+      <view class="member-divider"></view>
+      <view class="member-item">
+        <text class="member-val">¥{{member.balance}}</text>
+        <text class="member-key">余额</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="label">门店信息</text>
+    <block wx:for="{{stores}}" wx:key="id">
+      <view class="store-item">
+        <text class="store-icon">📍</text>
+        <text>{{item.name}}</text>
+      </view>
+    </block>
+  </view>
+</view>
+
+<role-tabbar></role-tabbar>

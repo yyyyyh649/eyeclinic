@@ -1,0 +1,79 @@
+﻿<view class="card">
+  <text class="title">顾客列表</text>
+  <view class="empty-tip" wx:if="{{users.length === 0}}">暂无顾客数据</view>
+  <block wx:for="{{users}}" wx:key="_id">
+    <view class="item {{selectedUserId === item._id ? 'selected' : ''}}" data-id="{{item._id}}" bindtap="selectUser">
+      <view>
+        <text class="item-name">{{item.nickname || '微信用户'}}</text>
+        <text class="item-sub">{{item.phone || '未绑定手机'}}</text>
+      </view>
+      <view class="item-right">
+        <text class="item-tag">积分 {{item.points || 0}}</text>
+        <text class="item-tag blue">余额 ¥{{item.balance || 0}}</text>
+      </view>
+    </view>
+  </block>
+</view>
+
+<view class="card" wx:if="{{selectedUserId}}">
+  <text class="title">余额充值</text>
+  <input type="digit" placeholder="输入充值金额（元）" bindinput="onAmountInput" value="{{amount}}" class="input" />
+  <button class="btn-primary" bindtap="topup" style="margin-top:16rpx;">确认充值</button>
+</view>
+
+<view class="card" wx:if="{{selectedUserId}}">
+  <text class="title">录入验光档案</text>
+  <input placeholder="检查日期（YYYY-MM-DD）" data-key="exam_date" bindinput="onArchiveInput" value="{{archiveForm.exam_date}}" class="input" />
+  <input placeholder="瞳距 PD（mm）" data-key="pd" bindinput="onArchiveInput" value="{{archiveForm.pd}}" class="input" style="margin-top:12rpx;" />
+  <view class="eye-row">
+    <view class="eye-group">
+      <text class="eye-label">左眼</text>
+      <input placeholder="球镜 SPH" data-key="left_sph" bindinput="onArchiveInput" value="{{archiveForm.left_sph}}" class="input-sm" />
+      <input placeholder="柱镜 CYL" data-key="left_cyl" bindinput="onArchiveInput" value="{{archiveForm.left_cyl}}" class="input-sm" style="margin-top:8rpx;" />
+      <input placeholder="轴向 AXIS" data-key="left_axis" bindinput="onArchiveInput" value="{{archiveForm.left_axis}}" class="input-sm" style="margin-top:8rpx;" />
+    </view>
+    <view class="eye-group">
+      <text class="eye-label">右眼</text>
+      <input placeholder="球镜 SPH" data-key="right_sph" bindinput="onArchiveInput" value="{{archiveForm.right_sph}}" class="input-sm" />
+      <input placeholder="柱镜 CYL" data-key="right_cyl" bindinput="onArchiveInput" value="{{archiveForm.right_cyl}}" class="input-sm" style="margin-top:8rpx;" />
+      <input placeholder="轴向 AXIS" data-key="right_axis" bindinput="onArchiveInput" value="{{archiveForm.right_axis}}" class="input-sm" style="margin-top:8rpx;" />
+    </view>
+  </view>
+  <input placeholder="备注说明" data-key="note" bindinput="onArchiveInput" value="{{archiveForm.note}}" class="input" style="margin-top:12rpx;" />
+  <button class="btn-primary" bindtap="saveArchive" style="margin-top:16rpx;">保存档案</button>
+</view>
+
+<view class="card" wx:if="{{detail}}">
+  <text class="title">验光档案记录</text>
+  <view class="empty-tip" wx:if="{{detail.archives.length === 0}}">暂无档案</view>
+  <block wx:for="{{detail.archives}}" wx:key="_id">
+    <view class="archive-item">
+      <view class="archive-header">
+        <text class="archive-date">{{item.exam_date}}</text>
+        <text class="archive-staff">{{item.staff_name}}</text>
+      </view>
+      <view class="archive-body">
+        <text>PD: {{item.pd}}mm</text>
+        <text>左眼：S{{item.left_eye.sph}} C{{item.left_eye.cyl}} A{{item.left_eye.axis}}</text>
+        <text>右眼：S{{item.right_eye.sph}} C{{item.right_eye.cyl}} A{{item.right_eye.axis}}</text>
+        <text wx:if="{{item.note}}">备注：{{item.note}}</text>
+      </view>
+    </view>
+  </block>
+</view>
+
+<view class="card" wx:if="{{detail}}">
+  <text class="title">消费记录</text>
+  <view class="empty-tip" wx:if="{{detail.orders.length === 0}}">暂无消费</view>
+  <block wx:for="{{detail.orders}}" wx:key="_id">
+    <view class="item">
+      <view>
+        <text class="item-name">{{item.order_date}}</text>
+        <text class="item-sub">{{item.pay_method === 'cash' ? '现金' : '余额扣款'}} | 积分 +{{item.points_earned}}</text>
+      </view>
+      <text class="item-price">¥{{item.total}}</text>
+    </view>
+  </block>
+</view>
+
+<role-tabbar></role-tabbar>

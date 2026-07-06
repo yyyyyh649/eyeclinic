@@ -1,0 +1,52 @@
+﻿<view class="card">
+  <text class="title">今日概览</text>
+  <view class="stat-row">
+    <view class="stat-box">
+      <text class="stat-num">{{todayAppointments}}</text>
+      <text class="stat-label">今日预约</text>
+    </view>
+    <view class="stat-box warn">
+      <text class="stat-num">{{lowStockCount}}</text>
+      <text class="stat-label">库存预警</text>
+    </view>
+  </view>
+</view>
+
+<view class="card">
+  <text class="title">今日预约</text>
+  <view class="empty-tip" wx:if="{{appointments.length === 0}}">暂无预约</view>
+  <block wx:for="{{appointments}}" wx:key="_id">
+    <view class="item">
+      <view>
+        <text class="item-main">{{item.date}} {{item.time_slot}}</text>
+        <text class="item-sub">{{item.service_type}}</text>
+      </view>
+      <text class="status">{{item.status === 'pending' ? '待确认' : (item.status === 'completed' ? '已完成' : item.status)}}</text>
+    </view>
+  </block>
+</view>
+
+<view class="card">
+  <text class="title">库存预警</text>
+  <view class="empty-tip" wx:if="{{lowStocks.length === 0}}">库存充足</view>
+  <block wx:for="{{lowStocks}}" wx:key="_id">
+    <view class="item">
+      <view>
+        <text class="item-main">{{item.name}}</text>
+        <text class="item-sub">SKU: {{item.sku_code}}</text>
+      </view>
+      <text class="stock-warn">剩余 {{item.stock_qty}}</text>
+    </view>
+  </block>
+</view>
+
+<view class="card">
+  <view class="tools-row">
+    <view class="tool-item" bindtap="goSelfCheck">
+      <text class="tool-icon">🔧</text>
+      <text class="tool-text">系统自检</text>
+    </view>
+  </view>
+</view>
+
+<role-tabbar></role-tabbar>

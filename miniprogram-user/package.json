@@ -1,0 +1,35 @@
+{
+  "name": "eyewear-store-miniprogram",
+  "version": "1.0.0",
+  "description": "眼镜店微信小程序",
+  "main": "app.js",
+  "scripts": {
+    "dev": "echo \"开发模式\"",
+    "build": "echo \"构建完成\"",
+    "lint": "eslint . --ext .js",
+    "format": "prettier --write ."
+  },
+  "keywords": [
+    "微信小程序",
+    "眼镜店",
+    "会员系统",
+    "AR试戴"
+  ],
+  "author": "开发团队",
+  "license": "MIT",
+  "dependencies": {
+    "miniprogram-ci": "^1.6.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "prettier": "^2.8.0"
+  },
+  "browserslist": [
+    "last 1 Chrome version",
+    "last 1 Firefox version",
+    "last 1 Safari version"
+  ],
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

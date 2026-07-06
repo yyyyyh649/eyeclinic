@@ -1,0 +1,9 @@
+{
+  "name": "qrcode",
+  "version": "1.0.0",
+  "description": "付款二维码生成与验证",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

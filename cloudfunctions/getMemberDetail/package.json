@@ -1,0 +1,7 @@
+{
+  "name": "getMemberDetail",
+  "version": "1.0.0",
+  "description": "会员详情",
+  "main": "index.js",
+  "dependencies": {}
+}

@@ -1,0 +1,35 @@
+<view class="page">
+  <!-- 订单列表 -->
+  <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">🧾</text>
+    <text class="empty-text">暂无消费记录</text>
+  </view>
+
+  <block wx:for="{{list}}" wx:key="_id">
+    <view class="order-card">
+      <view class="order-header">
+        <text class="order-date">{{item.order_date}}</text>
+        <text class="order-status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="order-items">
+        <block wx:for="{{item.items}}" wx:for-item="prod" wx:key="index">
+          <view class="prod-row">
+            <text class="prod-name">{{prod.productName || prod.name || '商品'}}</text>
+            <text class="prod-spec" wx:if="{{prod.skuSpecs || prod.sku_specs}}">{{prod.skuSpecs || prod.sku_specs}}</text>
+            <text class="prod-qty">x{{prod.quantity || prod.qty || 1}}</text>
+          </view>
+        </block>
+      </view>
+      <view class="order-footer">
+        <text class="order-pay">支付方式：{{item.pay_method === 'balance' ? '余额支付' : (item.pay_method === 'cash' ? '现金' : item.pay_method)}}</text>
+        <text class="order-total">¥{{item.totalText}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 加载更多 -->
+  <view class="load-status" wx:if="{{loadingMore}}">加载中...</view>
+  <view class="load-status" wx:if="{{!loadingMore && !hasMore && list.length > 0}}">没有更多了</view>
+</view>
+
+<role-tabbar></role-tabbar>

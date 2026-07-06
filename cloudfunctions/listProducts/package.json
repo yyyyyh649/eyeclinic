@@ -1,0 +1,7 @@
+{
+  "name": "listProducts",
+  "version": "1.0.0",
+  "description": "商品列表",
+  "main": "index.js",
+  "dependencies": {}
+}

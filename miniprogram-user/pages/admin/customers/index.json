@@ -1,0 +1,6 @@
+{
+    "navigationBarTitleText": "Customers",
+    "usingComponents": {
+        "role-tabbar": "/components/role-tabbar/index"
+    }
+}

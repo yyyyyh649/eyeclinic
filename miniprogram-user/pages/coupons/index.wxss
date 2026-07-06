@@ -1,0 +1,153 @@
+.coupons-page {
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+.coupon-tabs {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #f3f4f6;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.coupon-tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 26rpx;
+  color: #6b7280;
+  border-bottom: 4rpx solid transparent;
+}
+
+.coupon-tab.active {
+  color: #1f4a88;
+  border-bottom-color: #1f4a88;
+  font-weight: 600;
+}
+
+.tab-count {
+  font-size: 22rpx;
+  color: #dc2626;
+}
+
+.coupon-list {
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.coupon-card {
+  background: #fff;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.coupon-card.used, .coupon-card.expired {
+  opacity: 0.55;
+}
+
+.coupon-left {
+  background: linear-gradient(135deg, #1f4a88, #1b67ff);
+  width: 180rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx 16rpx;
+  flex-shrink: 0;
+}
+
+.coupon-card.used .coupon-left,
+.coupon-card.expired .coupon-left {
+  background: #9ca3af;
+}
+
+.coupon-symbol {
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.85);
+}
+
+.coupon-amount {
+  font-size: 52rpx;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.coupon-condition {
+  font-size: 20rpx;
+  color: rgba(255,255,255,0.75);
+  margin-top: 6rpx;
+}
+
+.coupon-divider {
+  width: 1rpx;
+  background: repeating-linear-gradient(to bottom, #f3f4f6 0, #f3f4f6 10rpx, transparent 10rpx, transparent 20rpx);
+  flex-shrink: 0;
+}
+
+.coupon-right {
+  flex: 1;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.coupon-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 8rpx;
+}
+
+.coupon-scope {
+  display: block;
+  font-size: 22rpx;
+  color: #9ca3af;
+  margin-bottom: 16rpx;
+}
+
+.coupon-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.coupon-expire {
+  font-size: 20rpx;
+  color: #9ca3af;
+}
+
+.coupon-use-btn {
+  background: #1f4a88;
+  color: #fff;
+  font-size: 22rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #9ca3af;
+}

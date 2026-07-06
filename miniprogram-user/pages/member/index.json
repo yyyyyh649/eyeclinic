@@ -1,0 +1,6 @@
+{
+    "navigationBarTitleText": "Member",
+    "usingComponents": {
+        "role-tabbar": "/components/role-tabbar/index"
+    }
+}

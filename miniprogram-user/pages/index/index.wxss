@@ -1,0 +1,98 @@
+.page {
+  padding-bottom: 30rpx;
+}
+
+.banner {
+  height: 260rpx;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.slide {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(130deg, #0b1f3a, #1f4a88);
+  font-size: 34rpx;
+}
+
+/* 快捷入口 3列 */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.quick-item {
+  background: #eef3ff;
+  border-radius: 16rpx;
+  padding: 20rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  color: #1f2937;
+}
+
+.quick-icon {
+  font-size: 44rpx;
+}
+
+.quick-label {
+  font-size: 24rpx;
+  color: #374151;
+}
+
+/* 会员信息行 */
+.member-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  padding: 16rpx 0;
+}
+
+.member-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.member-val {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f4a88;
+}
+
+.member-key {
+  font-size: 22rpx;
+  color: #6b7280;
+}
+
+.member-divider {
+  width: 1rpx;
+  height: 50rpx;
+  background: #e5e7eb;
+}
+
+.label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.store-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8rpx;
+  line-height: 60rpx;
+}
+
+.store-icon {
+  font-size: 28rpx;
+}

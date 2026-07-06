@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "排队叫号",
+  "usingComponents": {
+    "role-tabbar": "/components/role-tabbar/index"
+  }
+}

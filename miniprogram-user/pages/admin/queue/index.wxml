@@ -1,0 +1,122 @@
+<view class="page">
+  <!-- 顶部统计 -->
+  <view class="stats-bar">
+    <view class="stat-item">
+      <text class="stat-num">{{stats.pending || 0}}</text>
+      <text class="stat-label">待确认</text>
+    </view>
+    <view class="stat-item active">
+      <text class="stat-num">{{stats.checked_in || 0}}</text>
+      <text class="stat-label">已到店</text>
+    </view>
+    <view class="stat-item serving">
+      <text class="stat-num">{{stats.serving || 0}}</text>
+      <text class="stat-label">服务中</text>
+    </view>
+    <view class="stat-item done">
+      <text class="stat-num">{{stats.completed || 0}}</text>
+      <text class="stat-label">已完成</text>
+    </view>
+  </view>
+
+  <!-- 当前叫号 -->
+  <view class="current-call" wx:if="{{currentServing}}">
+    <text class="current-label">当前服务中</text>
+    <view class="current-info">
+      <text class="current-no">{{currentServing.queue_no}}</text>
+      <text class="current-type">{{currentServing.service_type}}</text>
+    </view>
+  </view>
+
+  <!-- 扫码核销按钮 -->
+  <view class="scan-section">
+    <button class="btn-scan" bindtap="onScanCheckin">
+      <text class="scan-icon">📷</text>
+      <text>扫码核销到店</text>
+    </button>
+  </view>
+
+  <!-- 筛选 -->
+  <scroll-view scroll-x class="filter-bar">
+    <view class="filter-list">
+      <view
+        wx:for="{{filters}}"
+        wx:key="key"
+        class="filter-item {{activeFilter === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="switchFilter"
+      >{{item.label}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 预约列表 -->
+  <view class="list-section">
+    <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无预约记录</text>
+    </view>
+
+    <block wx:for="{{list}}" wx:key="_id">
+      <view class="queue-item">
+        <view class="item-left">
+          <view class="queue-no-badge status-{{item.status}}">
+            <text class="badge-no">{{item.queue_no}}</text>
+          </view>
+        </view>
+        <view class="item-center">
+          <text class="item-time">{{item.time_slot}}</text>
+          <text class="item-type">{{item.service_type}}</text>
+          <text class="item-status">{{item.statusText}}</text>
+        </view>
+        <view class="item-right">
+          <!-- 待确认 → 核销到店 -->
+          <button
+            wx:if="{{item.status === 'pending'}}"
+            class="btn-action btn-checkin"
+            data-id="{{item._id}}"
+            bindtap="onScanCheckin"
+            size="mini"
+          >核销</button>
+
+          <!-- 已到店 → 叫号 -->
+          <button
+            wx:if="{{item.status === 'checked_in'}}"
+            class="btn-action btn-call"
+            data-id="{{item._id}}"
+            bindtap="onCall"
+            size="mini"
+          >叫号</button>
+
+          <!-- 过号 → 重新叫号 -->
+          <button
+            wx:if="{{item.status === 'skipped'}}"
+            class="btn-action btn-call"
+            data-id="{{item._id}}"
+            bindtap="onCall"
+            size="mini"
+          >叫号</button>
+
+          <!-- 服务中 → 完成 -->
+          <button
+            wx:if="{{item.status === 'serving'}}"
+            class="btn-action btn-complete"
+            data-id="{{item._id}}"
+            bindtap="onComplete"
+            size="mini"
+          >完成</button>
+
+          <!-- 已到店 → 过号 -->
+          <button
+            wx:if="{{item.status === 'checked_in'}}"
+            class="btn-action btn-skip"
+            data-id="{{item._id}}"
+            bindtap="onSkip"
+            size="mini"
+          >过号</button>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>
+
+<role-tabbar></role-tabbar>

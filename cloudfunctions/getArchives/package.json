@@ -1,0 +1,7 @@
+{
+  "name": "getArchives",
+  "version": "1.0.0",
+  "description": "获取验光档案",
+  "main": "index.js",
+  "dependencies": {}
+}

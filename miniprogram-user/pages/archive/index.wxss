@@ -1,0 +1,15 @@
+.title {
+  display: block;
+  margin-bottom: 16rpx;
+  font-weight: 600;
+}
+
+.timeline-item {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #eef2f7;
+}
+
+.timeline-item text {
+  display: block;
+  line-height: 44rpx;
+}

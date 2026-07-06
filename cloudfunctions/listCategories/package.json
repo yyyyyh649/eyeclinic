@@ -1,0 +1,7 @@
+{
+  "name": "listCategories",
+  "version": "1.0.0",
+  "description": "商品分类列表",
+  "main": "index.js",
+  "dependencies": {}
+}

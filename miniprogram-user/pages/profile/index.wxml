@@ -1,0 +1,89 @@
+﻿<view class="profile-page">
+  <!-- 顶部用户信息 -->
+  <view class="user-header">
+    <block wx:if="{{isLoggedIn}}">
+      <view class="user-info-row">
+        <view class="avatar-wrapper">
+          <image class="avatar" src="{{userInfo.avatarUrl || ''}}" mode="aspectFill" wx:if="{{userInfo.avatarUrl}}" />
+          <view class="avatar-default" wx:else>👤</view>
+        </view>
+        <view class="user-detail">
+          <view class="nickname">{{userInfo.nickName || '微信用户'}}</view>
+          <view class="phone">{{maskedPhone || '未绑定手机'}}</view>
+        </view>
+      </view>
+      <view class="member-card">
+        <view class="member-left">
+          <text class="member-level">{{memberLevelText}}</text>
+          <text class="member-points">积分：{{userInfo.points || 0}}</text>
+        </view>
+        <view class="member-right">
+          <text class="balance-label">余额</text>
+          <text class="balance-amount">¥{{userInfo.balance || '0.00'}}</text>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="login-prompt" bindtap="goLogin">
+        <text class="login-icon">👤</text>
+        <view>
+          <text class="login-text">点击登录</text>
+          <text class="login-desc">登录享受会员积分和专属权益</text>
+        </view>
+        <text class="login-arrow">›</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goMember">
+      <text class="menu-icon">👑</text>
+      <text class="menu-text">会员中心</text>
+      <text class="menu-extra">{{memberLevelText}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goLottery">
+      <text class="menu-icon">🎁</text>
+      <text class="menu-text">每日抽奖</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goQRCode">
+      <text class="menu-icon">💳</text>
+      <text class="menu-text">付款码</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goAppointment">
+      <text class="menu-icon">📅</text>
+      <text class="menu-text">我的预约</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goOrders">
+      <text class="menu-icon">🧾</text>
+      <text class="menu-text">我的订单</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goArchive">
+      <text class="menu-icon">📋</text>
+      <text class="menu-text">验光档案</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goVisionSim">
+      <text class="menu-icon">🔍</text>
+      <text class="menu-text">近视模拟</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goArTryon">
+      <text class="menu-icon">👓</text>
+      <text class="menu-text">AR 试镜</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goFaq">
+      <text class="menu-icon">❓</text>
+      <text class="menu-text">常见问题</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>
+
+<role-tabbar></role-tabbar>

@@ -1,0 +1,7 @@
+{
+  "name": "getSalesReport",
+  "version": "1.0.0",
+  "description": "销售报表",
+  "main": "index.js",
+  "dependencies": {}
+}

@@ -1,0 +1,155 @@
+.title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+  color: #1f2937;
+}
+
+.scope-tabs {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.scope-tab {
+  padding: 8rpx 32rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  color: #6b7280;
+  background: #f3f4f6;
+}
+
+.scope-tab.active {
+  background: #1f4a88;
+  color: #fff;
+}
+
+.stat-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.stat-box {
+  flex: 1;
+  background: #f0fdf4;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  text-align: center;
+}
+
+.stat-box.blue {
+  background: #eef3ff;
+}
+
+.stat-num {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #059669;
+}
+
+.stat-box.blue .stat-num {
+  color: #1f4a88;
+}
+
+.stat-label {
+  display: block;
+  font-size: 22rpx;
+  color: #6b7280;
+  margin-top: 4rpx;
+}
+
+.btn-refresh {
+  background: #f3f4f6;
+  color: #374151;
+  border: none;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  height: 72rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #6b7280;
+  margin-bottom: 8rpx;
+}
+
+.picker {
+  background: #f3f4f6;
+  border-radius: 10rpx;
+  padding: 20rpx 16rpx;
+  font-size: 28rpx;
+  color: #1f2937;
+}
+
+.input {
+  background: #f3f4f6;
+  border-radius: 10rpx;
+  padding: 20rpx 16rpx;
+  font-size: 28rpx;
+  width: 100%;
+  border: none;
+}
+
+.btn-primary {
+  background: #0b1f3a;
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  height: 80rpx;
+  font-size: 28rpx;
+}
+
+.empty-tip {
+  text-align: center;
+  color: #9ca3af;
+  padding: 20rpx 0;
+  font-size: 26rpx;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.item-name {
+  display: block;
+  font-size: 26rpx;
+  color: #1f2937;
+}
+
+.item-sub {
+  display: block;
+  font-size: 22rpx;
+  color: #9ca3af;
+  margin-top: 4rpx;
+}
+
+.item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4rpx;
+}
+
+.item-sales {
+  font-size: 24rpx;
+  color: #374151;
+}
+
+.item-commission {
+  font-size: 24rpx;
+  color: #059669;
+  font-weight: 600;
+}
+
+.item-price {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #dc2626;
+}

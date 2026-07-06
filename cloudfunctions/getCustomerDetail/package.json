@@ -1,0 +1,7 @@
+{
+  "name": "getCustomerDetail",
+  "version": "1.0.0",
+  "description": "客户详情",
+  "main": "index.js",
+  "dependencies": {}
+}

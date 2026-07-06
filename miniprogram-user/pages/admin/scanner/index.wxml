@@ -1,0 +1,98 @@
+<view class="scanner-container">
+  <view class="action-section">
+    <button class="scan-btn" bindtap="startScan">
+      <text class="scan-icon">📱</text>
+      <text>扫描客户付款码</text>
+    </button>
+  </view>
+
+  <view class="result-section" wx:if="{{scanResult}}">
+    <view class="result-card">
+      <view class="result-header">
+        <text class="result-title">扫码结果</text>
+        <view class="close-btn" bindtap="clearResult">×</view>
+      </view>
+      
+      <view class="customer-info">
+        <view class="info-row">
+          <text class="info-label">客户姓名</text>
+          <text class="info-value">{{scanResult.customerName || '未设置'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">手机号</text>
+          <text class="info-value">{{scanResult.phone || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">会员余额</text>
+          <text class="info-value balance">¥{{scanResult.balance}}</text>
+        </view>
+      </view>
+
+      <view class="prizes-section" wx:if="{{scanResult.prizes.length > 0}}">
+        <text class="section-label">可用奖品</text>
+        <view class="prize-list">
+          <view class="prize-item {{item.selected ? 'selected' : ''}}" 
+                wx:for="{{scanResult.prizes}}" wx:key="_id"
+                bindtap="togglePrize" data-index="{{index}}">
+            <view class="prize-check">{{item.selected ? '✓' : ''}}</view>
+            <text class="prize-icon">{{item.icon}}</text>
+            <text class="prize-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="deduct-section">
+        <text class="section-label">扣除金额</text>
+        <view class="amount-input-wrapper">
+          <text class="currency">¥</text>
+          <input 
+            class="amount-input" 
+            type="digit" 
+            placeholder="请输入金额" 
+            bindinput="onAmountInput"
+            value="{{deductAmount}}"
+          />
+        </view>
+        <view class="amount-tips">
+          <text>可扣余额：¥{{scanResult.balance}}</text>
+        </view>
+      </view>
+
+      <view class="remark-section">
+        <text class="section-label">消费备注</text>
+        <input 
+          class="remark-input" 
+          type="text" 
+          placeholder="请输入消费说明（选填）" 
+          bindinput="onRemarkInput"
+          value="{{remark}}"
+        />
+      </view>
+
+      <view class="action-buttons">
+        <button class="cancel-btn" bindtap="clearResult">取消</button>
+        <button class="confirm-btn" bindtap="confirmVerify">确认核销</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="history-section" wx:if="{{recentRecords.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">最近核销</text>
+    </view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{recentRecords}}" wx:key="_id">
+        <view class="history-info">
+          <text class="history-customer">{{item.customerName || item.phone}}</text>
+          <text class="history-desc">{{item.remark || '余额消费'}}</text>
+        </view>
+        <view class="history-meta">
+          <text class="history-amount">{{item.amountText}}</text>
+          <text class="history-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<role-tabbar></role-tabbar>

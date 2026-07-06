@@ -1,0 +1,6 @@
+{
+    "navigationBarTitleText": "Profile",
+    "usingComponents": {
+        "role-tabbar": "/components/role-tabbar/index"
+    }
+}

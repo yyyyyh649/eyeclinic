@@ -1,0 +1,6 @@
+{
+    "navigationBarTitleText": "Inventory",
+    "usingComponents": {
+        "role-tabbar": "/components/role-tabbar/index"
+    }
+}

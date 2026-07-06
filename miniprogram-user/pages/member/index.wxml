@@ -1,0 +1,91 @@
+﻿<view class="member-page">
+  <!-- 顶部会员卡 -->
+  <view class="member-card-bg">
+    <view class="member-card">
+      <view class="card-top">
+        <view class="card-info">
+          <view class="card-level-badge">{{levelText}}</view>
+        </view>
+      </view>
+      <view class="card-stats">
+        <view class="stat-item">
+          <view class="stat-value">{{points}}</view>
+          <view class="stat-label">积分</view>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <view class="stat-value">¥{{balance}}</view>
+          <view class="stat-label">余额</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成长值进度条 -->
+  <view class="card growth-section">
+    <view class="growth-header">
+      <text class="growth-title">成长值</text>
+      <text class="growth-value">{{points}} 积分</text>
+    </view>
+    <view class="growth-bar">
+      <view class="growth-bar-fill" style="width: {{growthPercent}}%"></view>
+    </view>
+    <view class="growth-markers">
+      <text>普通</text>
+      <text>银卡 500</text>
+      <text>金卡 2000</text>
+    </view>
+    <view class="growth-tip" wx:if="{{nextNeed > 0}}">再消费 ¥{{nextNeed}} 可升级为{{nextLevelText}}</view>
+    <view class="growth-tip" wx:else>🎉 已达最高等级</view>
+  </view>
+
+  <!-- 等级权益 -->
+  <view class="card benefits-section">
+    <view class="section-header">
+      <text class="section-title">等级权益</text>
+    </view>
+    <view class="level-tabs">
+      <view class="level-tab {{activeLevel === 1 ? 'active silver' : ''}}" bindtap="switchLevel" data-level="1">🥈 银卡</view>
+      <view class="level-tab {{activeLevel === 2 ? 'active gold' : ''}}" bindtap="switchLevel" data-level="2">🥇 金卡</view>
+      <view class="level-tab {{activeLevel === 3 ? 'active diamond' : ''}}" bindtap="switchLevel" data-level="3">💎 钻石</view>
+    </view>
+    <view class="benefits-list">
+      <view class="benefit-item" wx:for="{{currentBenefits}}" wx:key="name">
+        <text class="benefit-name">{{item.name}}</text>
+        <text class="benefit-value {{item.highlight ? 'highlight' : ''}}">{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单明细 -->
+  <view class="card">
+    <text class="section-title">消费记录</text>
+    <view class="empty-tip" wx:if="{{orders.length === 0}}">暂无消费记录</view>
+    <block wx:for="{{orders}}" wx:key="_id">
+      <view class="item">
+        <view>
+          <text class="item-date">{{item.order_date}}</text>
+          <text class="item-sub">积分 +{{item.points_earned}} | {{item.pay_method === 'cash' ? '现金' : '余额'}}</text>
+        </view>
+        <text class="item-price">¥{{item.total}}</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 充值明细 -->
+  <view class="card">
+    <text class="section-title">充值记录</text>
+    <view class="empty-tip" wx:if="{{topups.length === 0}}">暂无充值记录</view>
+    <block wx:for="{{topups}}" wx:key="_id">
+      <view class="item">
+        <view>
+          <text class="item-date">{{item.created_at}}</text>
+          <text class="item-sub">{{item.remark || '余额充值'}}</text>
+        </view>
+        <text class="item-price add">+¥{{item.qty}}</text>
+      </view>
+    </block>
+  </view>
+</view>
+
+<role-tabbar></role-tabbar>

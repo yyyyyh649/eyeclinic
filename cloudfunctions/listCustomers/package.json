@@ -1,0 +1,7 @@
+{
+  "name": "listCustomers",
+  "version": "1.0.0",
+  "description": "客户列表",
+  "main": "index.js",
+  "dependencies": {}
+}

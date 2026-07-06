@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "role-tabbar": "/components/role-tabbar/index"
+  },
+  "navigationBarTitleText": "客户充值"
+}

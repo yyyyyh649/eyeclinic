@@ -1,0 +1,61 @@
+<view class="products-page">
+  <!-- 分类Tab -->
+  <scroll-view class="category-scroll" scroll-x enable-flex>
+    <view
+      class="category-tab {{activeCategory === item.id ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="switchCategory"
+    >{{item.name}}</view>
+    <view class="load-status" wx:if="{{loadingCategories}}">
+      <text>加载分类中...</text>
+    </view>
+  </scroll-view>
+
+  <!-- 排序栏 -->
+  <view class="sort-bar">
+    <view class="sort-item {{sortType === 'default' ? 'active' : ''}}" data-type="default" bindtap="changeSort">综合</view>
+    <view class="sort-item {{sortType === 'sales' ? 'active' : ''}}" data-type="sales" bindtap="changeSort">销量</view>
+    <view class="sort-item {{sortType === 'price-asc' || sortType === 'price-desc' ? 'active' : ''}}" data-type="price-asc" bindtap="changeSort">
+      价格{{sortType === 'price-desc' ? ' ↓' : ' ↑'}}
+    </view>
+    <view class="sort-item {{sortType === 'new' ? 'active' : ''}}" data-type="new" bindtap="changeSort">新品</view>
+  </view>
+
+  <!-- 商品列表 -->
+  <scroll-view
+    class="product-scroll"
+    scroll-y
+    bindscrolltolower="loadMore"
+    refresher-enabled
+    bindrefresherrefresh="onRefresh"
+    refresher-triggered="{{refreshing}}"
+  >
+    <view class="product-grid">
+      <view class="product-card" wx:for="{{list}}" wx:key="_id">
+        <view class="product-img-box">
+          <image class="product-img" src="{{item.coverImage || item.image || ''}}" mode="aspectFill" lazy-load />
+        </view>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-desc">{{item.subtitle || item.category || ''}}</text>
+          <view class="product-bottom">
+            <text class="product-price">¥{{item.sell_price || item.minPrice || 0}}</text>
+            <text class="product-sales" wx:if="{{item.salesCount > 0}}">已售{{item.salesCount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="load-status">
+      <text wx:if="{{loading}}">加载中...</text>
+      <text wx:elif="{{noMore && list.length > 0}}">— 没有更多了 —</text>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+      <text class="empty-icon">👀</text>
+      <text class="empty-text">暂无商品</text>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "name": "queueManage",
+  "version": "1.0.0",
+  "description": "排队叫号管理（list/call/checkin/complete/skip）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

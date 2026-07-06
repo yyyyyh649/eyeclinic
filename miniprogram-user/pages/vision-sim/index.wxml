@@ -1,0 +1,85 @@
+<view class="vision-page">
+  <view class="header">
+    <text class="title">🔍 近视 / 散光视觉模拟</text>
+    <text class="subtitle">看看不同度数眼睛看世界是什么样子</text>
+  </view>
+
+  <!-- 上传照片 -->
+  <view class="upload-section" wx:if="{{!hasImage}}">
+    <view class="upload-box" bindtap="chooseImage">
+      <text class="upload-icon">📷</text>
+      <text class="upload-text">上传一张照片</text>
+      <text class="upload-hint">支持拍照或从相册选择</text>
+    </view>
+  </view>
+
+  <!-- 效果预览 -->
+  <view class="preview-section" wx:if="{{hasImage}}">
+    <view class="preview-container">
+      <canvas canvas-id="visionCanvas" class="vision-canvas" id="visionCanvas"
+        style="width:{{canvasWidth || 350}}px;height:{{canvasHeight || 350}}px;"></canvas>
+      <view class="preview-label" wx:if="{{isSimulating}}">
+        {{currentMyopia}}度{{currentAstigmatism > 0 ? ' + ' + currentAstigmatism + '度散光' : ''}}
+      </view>
+    </view>
+    <view class="preview-original" bindtap="resetPreview">
+      <text>查看正常视力</text>
+    </view>
+  </view>
+
+  <!-- 控制面板 -->
+  <view class="control-panel" wx:if="{{hasImage}}">
+    <!-- 近视度数 -->
+    <view class="slider-group">
+      <view class="slider-header">
+        <text class="slider-label">近视度数</text>
+        <text class="slider-value">{{currentMyopia}} 度</text>
+      </view>
+      <slider min="0" max="1500" step="25" value="{{currentMyopia}}" activeColor="#1f4a88" bindchange="onMyopiaChange" />
+      <view class="slider-labels">
+        <text>0</text><text>500</text><text>1000</text><text>1500</text>
+      </view>
+    </view>
+
+    <!-- 散光度数 -->
+    <view class="slider-group">
+      <view class="slider-header">
+        <text class="slider-label">散光度数</text>
+        <text class="slider-value">{{currentAstigmatism}} 度</text>
+      </view>
+      <slider min="0" max="600" step="25" value="{{currentAstigmatism}}" activeColor="#1f4a88" bindchange="onAstigmatismChange" />
+      <view class="slider-labels">
+        <text>0</text><text>200</text><text>400</text><text>600</text>
+      </view>
+    </view>
+
+    <!-- 散光轴向（仅散光 > 0 时显示） -->
+    <view class="slider-group" wx:if="{{currentAstigmatism > 0}}">
+      <view class="slider-header">
+        <text class="slider-label">散光轴向</text>
+        <text class="slider-value">{{currentAxis}}°</text>
+      </view>
+      <slider min="0" max="180" step="5" value="{{currentAxis}}" activeColor="#1f4a88" bindchange="onAxisChange" />
+      <view class="slider-labels">
+        <text>0°</text><text>45°</text><text>90°</text><text>180°</text>
+      </view>
+    </view>
+
+    <!-- 快捷预设 -->
+    <view class="preset-section">
+      <text class="preset-title">快捷预设</text>
+      <view class="preset-list">
+        <view class="preset-item" data-myopia="200" data-astig="0" data-axis="0" bindtap="applyPreset">轻度近视</view>
+        <view class="preset-item" data-myopia="500" data-astig="0" data-axis="0" bindtap="applyPreset">中度近视</view>
+        <view class="preset-item" data-myopia="800" data-astig="0" data-axis="0" bindtap="applyPreset">高度近视</view>
+        <view class="preset-item" data-myopia="400" data-astig="200" data-axis="90" bindtap="applyPreset">近视+散光</view>
+        <view class="preset-item" data-myopia="0" data-astig="0" data-axis="0" bindtap="applyPreset">正常视力</view>
+      </view>
+    </view>
+
+    <view class="action-buttons">
+      <button class="btn-save" bindtap="saveImage">保存图片</button>
+      <button class="btn-share" open-type="share">分享给朋友</button>
+    </view>
+  </view>
+</view>

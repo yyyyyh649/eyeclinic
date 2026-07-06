@@ -1,0 +1,7 @@
+{
+  "name": "listBanners",
+  "version": "1.0.0",
+  "description": "轮播图列表",
+  "main": "index.js",
+  "dependencies": {}
+}

@@ -1,0 +1,42 @@
+<view class="coupons-page">
+  <!-- Tab 切换 -->
+  <view class="coupon-tabs">
+    <view class="coupon-tab {{activeTab === 'available' ? 'active' : ''}}" bindtap="switchTab" data-tab="available">
+      可使用<text wx:if="{{availableCount > 0}}" class="tab-count">({{availableCount}})</text>
+    </view>
+    <view class="coupon-tab {{activeTab === 'used' ? 'active' : ''}}" bindtap="switchTab" data-tab="used">已使用</view>
+    <view class="coupon-tab {{activeTab === 'expired' ? 'active' : ''}}" bindtap="switchTab" data-tab="expired">已过期</view>
+  </view>
+
+  <!-- 优惠券列表 -->
+  <view class="coupon-list" wx:if="{{currentList.length > 0}}">
+    <view class="coupon-card {{item.used ? 'used' : ''}} {{item.expired ? 'expired' : ''}}"
+          wx:for="{{currentList}}" wx:key="_id">
+      <view class="coupon-left">
+        <text class="coupon-symbol" wx:if="{{item.type === 'cash'}}">¥</text>
+        <text class="coupon-amount">{{item.value}}</text>
+        <text class="coupon-symbol" wx:if="{{item.type === 'discount'}}">折</text>
+        <text class="coupon-condition">{{item.condition || '无门槛'}}</text>
+      </view>
+      <view class="coupon-divider"></view>
+      <view class="coupon-right">
+        <text class="coupon-name">{{item.name}}</text>
+        <text class="coupon-scope">{{item.scope || '全场通用'}}</text>
+        <view class="coupon-bottom">
+          <text class="coupon-expire">{{item.expireText}}</text>
+          <view class="coupon-use-btn" wx:if="{{activeTab === 'available'}}">
+            去使用
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">🎟️</text>
+    <text class="empty-text" wx:if="{{activeTab === 'available'}}">暂无可用优惠券</text>
+    <text class="empty-text" wx:elif="{{activeTab === 'used'}}">暂无已使用的优惠券</text>
+    <text class="empty-text" wx:else>暂无过期优惠券</text>
+  </view>
+</view>

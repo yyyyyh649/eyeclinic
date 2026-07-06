@@ -1,0 +1,7 @@
+{
+  "name": "listFaq",
+  "version": "1.0.0",
+  "description": "FAQ列表",
+  "main": "index.js",
+  "dependencies": {}
+}

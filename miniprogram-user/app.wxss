@@ -1,0 +1,199 @@
+page {
+  background: #f5f7fb;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 28rpx;
+  padding-bottom: 120rpx;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, image, scroll-view, swiper, button, input, textarea {
+  box-sizing: border-box;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(11, 31, 58, 0.07);
+}
+
+.btn-primary {
+  background: #0b1f3a;
+  color: #fff;
+  border-radius: 12rpx;
+  border: none;
+  height: 84rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+/* 骨架屏样式 */
+.skeleton-banner {
+  height: 200rpx;
+  background: #f0f0f0;
+  border-radius: 20rpx;
+  margin: 20rpx;
+  overflow: hidden;
+}
+
+.skeleton-slide {
+  height: 100%;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+.skeleton-quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20rpx;
+}
+
+.skeleton-quick-item {
+  width: 33.33%;
+  height: 120rpx;
+  background: #f0f0f0;
+  margin: 10rpx;
+  border-radius: 12rpx;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+.skeleton-member-box {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(11, 31, 58, 0.07);
+}
+
+.skeleton-label {
+  height: 32rpx;
+  background: #f0f0f0;
+  border-radius: 4rpx;
+  margin-bottom: 20rpx;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+.skeleton-member-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.skeleton-member-item {
+  flex: 1;
+  height: 60rpx;
+  background: #f0f0f0;
+  border-radius: 4rpx;
+  margin: 0 10rpx;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+.skeleton-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(11, 31, 58, 0.07);
+}
+
+.skeleton-store-item {
+  height: 40rpx;
+  background: #f0f0f0;
+  border-radius: 4rpx;
+  margin: 10rpx 0;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+/* 优化后的样式 */
+.banner-container {
+  margin: 20rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(11, 31, 58, 0.07);
+}
+
+.banner {
+  height: 200rpx;
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.quick-container {
+  margin: 20rpx;
+}
+
+.member-container {
+  margin: 20rpx;
+}
+
+.stores-container {
+  margin: 20rpx;
+}
+
+/* 加载动画优化 */
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* 渐进式加载动画 */
+.fade-in {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.empty-state .empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-state .empty-text {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+/* 加载状态文字 */
+.load-status {
+  text-align: center;
+  padding: 20rpx;
+  font-size: 24rpx;
+  color: #9ca3af;
+}

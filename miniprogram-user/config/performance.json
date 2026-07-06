@@ -1,0 +1,26 @@
+{
+  "performance": {
+    "enableMonitoring": true,
+    "network": {
+      "timeout": 10000,
+      "retryCount": 2,
+      "showError": true
+    },
+    "cache": {
+      "imageCacheSize": 50,
+      "dataCacheTTL": 300000,
+      "enableLazyLoad": true
+    },
+    "loading": {
+      "skeleton": true,
+      "showLoading": true,
+      "loadingText": "加载中..."
+    },
+    "optimizations": {
+      "preloadCriticalResources": true,
+      "enableImageOptimization": true,
+      "compressImages": true,
+      "useCDN": true
+    }
+  }
+}

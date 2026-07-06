@@ -1,0 +1,24 @@
+﻿<view class="card">
+  <input placeholder="搜索问题关键词..." bindinput="onSearch" class="search-input" />
+  <view class="tabs">
+    <text wx:for="{{categories}}" wx:key="*this" data-item="{{item}}" bindtap="onTab"
+      class="tab {{item === activeCategory ? 'active' : ''}}">{{item}}</text>
+  </view>
+  <view class="empty-tip" wx:if="{{list.length === 0}}">暂无相关问题</view>
+  <block wx:for="{{list}}" wx:key="_id">
+    <view class="qa">
+      <view class="q" data-id="{{item._id}}" bindtap="toggle">
+        <text class="q-text">Q：{{item.question}}</text>
+        <text class="q-arrow">{{item.open ? '▲' : '▼'}}</text>
+      </view>
+      <view wx:if="{{item.open}}" class="a">A：{{item.answer}}</view>
+    </view>
+  </block>
+  <view class="owner-qr">
+    <text class="qr-title">💬 其他问题？</text>
+    <text class="qr-sub">扫码联系店主微信</text>
+    <view class="qr-placeholder">店主二维码</view>
+  </view>
+</view>
+
+<role-tabbar></role-tabbar>

@@ -1,0 +1,95 @@
+.page {
+  padding-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 26rpx;
+  color: #6b7280;
+  margin-bottom: 4rpx;
+}
+
+.picker {
+  line-height: 84rpx;
+  border-bottom: 1rpx solid #eef2f7;
+  color: #1f2937;
+  font-size: 28rpx;
+}
+
+.title {
+  display: block;
+  margin-bottom: 12rpx;
+  font-weight: 600;
+  font-size: 30rpx;
+}
+
+.empty-tip {
+  text-align: center;
+  color: #9ca3af;
+  padding: 30rpx 0;
+  font-size: 26rpx;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.item-date {
+  font-size: 28rpx;
+  color: #1f2937;
+}
+
+.item-type {
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.status {
+  font-size: 24rpx;
+  color: #1f4a88;
+  background: #eef3ff;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+}
+
+.status-done {
+  color: #059669;
+  background: #d1fae5;
+}
+
+.status-cancel {
+  color: #9ca3af;
+  background: #f3f4f6;
+}
+
+.success-card {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: #f0fdf4;
+  border: 1rpx solid #bbf7d0;
+}
+
+.success-icon {
+  font-size: 40rpx;
+}
+
+.success-text {
+  font-size: 28rpx;
+  color: #065f46;
+}
+
+.queue-no {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1f4a88;
+}

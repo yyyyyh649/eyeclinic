@@ -1,0 +1,119 @@
+.page {
+  padding-bottom: 30rpx;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  opacity: 0.4;
+  margin-bottom: 16rpx;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+/* 订单卡片 */
+.order-card {
+  background: #fff;
+  border-radius: 16rpx;
+  margin: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(11,31,58,0.06);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.order-date {
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.order-status {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+}
+
+.status-pending {
+  color: #1f4a88;
+  background: #eef3ff;
+}
+
+.status-completed {
+  color: #059669;
+  background: #d1fae5;
+}
+
+.status-cancelled {
+  color: #9ca3af;
+  background: #f3f4f6;
+}
+
+/* 商品行 */
+.order-items {
+  padding: 16rpx 0;
+}
+
+.prod-row {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+  gap: 12rpx;
+}
+
+.prod-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1f2937;
+}
+
+.prod-spec {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.prod-qty {
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+/* 底部 */
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.order-pay {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.order-total {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #dc2626;
+}
+
+.load-status {
+  text-align: center;
+  padding: 20rpx;
+  font-size: 24rpx;
+  color: #9ca3af;
+}

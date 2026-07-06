@@ -1,0 +1,7 @@
+{
+  "name": "getPhoneNumber",
+  "version": "1.0.0",
+  "description": "获取用户手机号",
+  "main": "index.js",
+  "dependencies": {}
+}

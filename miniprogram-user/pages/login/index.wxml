@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="hero card">
+    <text class="title">欢迎来到眼镜店小程序</text>
+    <text class="sub">授权手机号后可快速预约与查看档案</text>
+    <button class="btn-primary" open-type="getPhoneNumber" bindgetphonenumber="onGetPhoneNumber">
+      微信一键登录
+    </button>
+    <navigator url="/pages/self-check/index" style="margin-top: 20rpx; color: #1f4a88;">登录异常？去一键自检</navigator>
+  </view>
+</view>

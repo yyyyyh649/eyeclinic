@@ -1,0 +1,22 @@
+<view class="card">
+  <text class="title">云开发一键自检</text>
+  <text class="line">AppID: {{appId}}</text>
+  <text class="line">SDKVersion: {{sdkVersion}}</text>
+  <text class="line">env-id: {{envId}}</text>
+  <text class="line">openid: {{openid}}</text>
+  <text class="line">role: {{role}}</text>
+
+  <button class="btn-primary" bindtap="runCheck" loading="{{running}}" disabled="{{running}}">开始一键自检</button>
+  <text class="hint" user-select>说明：如果某函数显示 FUNCTION_NOT_FOUND，表示该函数未部署到当前 env。</text>
+</view>
+
+<view class="card">
+  <text class="title">函数检查结果</text>
+  <block wx:for="{{results}}" wx:key="name">
+    <view class="row">
+      <text class="name">{{item.name}}</text>
+      <text class="status {{item.ok ? 'ok' : 'bad'}}">{{item.ok ? 'OK' : 'FAIL'}}</text>
+    </view>
+    <text class="msg" user-select>{{item.message}}</text>
+  </block>
+</view>

@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/self-check/index",
+    "pages/index/index",
+    "pages/appointment/index",
+    "pages/archive/index",
+    "pages/member/index",
+    "pages/ar-tryon/index",
+    "pages/vision-sim/index",
+    "pages/products/index",
+    "pages/faq/index",
+    "pages/profile/index",
+    "pages/admin/overview/index",
+    "pages/admin/customers/index",
+    "pages/admin/inventory/index",
+    "pages/admin/finance/index",
+    "pages/admin/settings/index",
+    "pages/coupons/index",
+    "pages/booking-result/index",
+    "pages/admin/queue/index",
+    "pages/orders/index",
+    "pages/lottery/index",
+    "pages/qrcode/index",
+    "pages/admin/scanner/index",
+    "pages/admin/recharge/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "眼镜店会员中心",
+    "navigationBarBackgroundColor": "#0B1F3A",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F7FB"
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

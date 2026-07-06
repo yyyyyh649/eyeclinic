@@ -1,0 +1,7 @@
+{
+  "name": "getAdminOverview",
+  "version": "1.0.0",
+  "description": "管理端概览",
+  "main": "index.js",
+  "dependencies": {}
+}

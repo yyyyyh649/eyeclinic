@@ -1,0 +1,7 @@
+{
+  "name": "listInventory",
+  "version": "1.0.0",
+  "description": "库存列表",
+  "main": "index.js",
+  "dependencies": {}
+}

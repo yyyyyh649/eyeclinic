@@ -1,0 +1,12 @@
+<view class="card">
+  <text class="title">验光档案</text>
+  <block wx:for="{{list}}" wx:key="_id">
+    <view class="timeline-item">
+      <text>{{item.exam_date}} | {{item.staff_name}}</text>
+      <text>左眼 S{{item.left_eye.sph}} C{{item.left_eye.cyl}} A{{item.left_eye.axis}}</text>
+      <text>右眼 S{{item.right_eye.sph}} C{{item.right_eye.cyl}} A{{item.right_eye.axis}}</text>
+      <text>PD: {{item.pd}}</text>
+      <text>备注：{{item.note || '无'}}</text>
+    </view>
+  </block>
+</view>

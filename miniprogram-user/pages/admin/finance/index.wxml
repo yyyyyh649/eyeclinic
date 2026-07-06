@@ -1,0 +1,66 @@
+﻿<view class="card">
+  <text class="title">财务报表</text>
+  <view class="scope-tabs">
+    <text class="scope-tab {{scope === 'day' ? 'active' : ''}}" data-scope="day" bindtap="onScopeChange">今日</text>
+    <text class="scope-tab {{scope === 'month' ? 'active' : ''}}" data-scope="month" bindtap="onScopeChange">本月</text>
+  </view>
+  <view class="stat-row">
+    <view class="stat-box">
+      <text class="stat-num">¥{{todayTotal}}</text>
+      <text class="stat-label">销售总额</text>
+    </view>
+    <view class="stat-box blue">
+      <text class="stat-num">¥{{commissionTotal}}</text>
+      <text class="stat-label">提成合计</text>
+    </view>
+  </view>
+  <button class="btn-refresh" bindtap="loadReport">刷新报表</button>
+</view>
+
+<view class="card">
+  <text class="title">录入订单</text>
+  <view class="form-label">选择顾客</view>
+  <picker mode="selector" range="{{users}}" range-key="phone" bindchange="onUserChange">
+    <view class="picker">{{users[userIndex] && users[userIndex].phone ? users[userIndex].phone : '请选择顾客'}}</view>
+  </picker>
+  <view class="form-label" style="margin-top:16rpx;">订单金额</view>
+  <input type="digit" placeholder="请输入金额" bindinput="onTotalInput" value="{{totalInput}}" class="input" />
+  <view class="form-label" style="margin-top:16rpx;">支付方式</view>
+  <picker mode="selector" range="{{['现金', '余额扣款']}}" bindchange="onPayMethodChange">
+    <view class="picker">{{payMethod === 'cash' ? '现金' : '余额扣款'}}</view>
+  </picker>
+  <button class="btn-primary" bindtap="createOrder" style="margin-top:24rpx;">提交订单</button>
+</view>
+
+<view class="card">
+  <text class="title">员工提成明细</text>
+  <view class="empty-tip" wx:if="{{commissionList.length === 0}}">暂无数据</view>
+  <block wx:for="{{commissionList}}" wx:key="staff_id">
+    <view class="item">
+      <view>
+        <text class="item-name">{{item.staff_name}}</text>
+        <text class="item-sub">提成比例 {{item.commission_rate * 100}}%</text>
+      </view>
+      <view class="item-right">
+        <text class="item-sales">销售 ¥{{item.sales_total}}</text>
+        <text class="item-commission">提成 ¥{{item.commission_total}}</text>
+      </view>
+    </view>
+  </block>
+</view>
+
+<view class="card">
+  <text class="title">近期订单</text>
+  <view class="empty-tip" wx:if="{{recentOrders.length === 0}}">暂无订单</view>
+  <block wx:for="{{recentOrders}}" wx:key="_id">
+    <view class="item">
+      <view>
+        <text class="item-name">{{item.order_date}}</text>
+        <text class="item-sub">{{item.pay_method === 'cash' ? '现金' : '余额扣款'}}</text>
+      </view>
+      <text class="item-price">¥{{item.total}}</text>
+    </view>
+  </block>
+</view>
+
+<role-tabbar></role-tabbar>

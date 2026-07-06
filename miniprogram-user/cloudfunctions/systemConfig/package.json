@@ -1,0 +1,9 @@
+{
+  "name": "systemConfig",
+  "version": "1.0.0",
+  "description": "系统配置管理（get/update/listStaff）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

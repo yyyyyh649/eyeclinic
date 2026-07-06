@@ -1,0 +1,7 @@
+{
+  "name": "listStockLogs",
+  "version": "1.0.0",
+  "description": "库存日志",
+  "main": "index.js",
+  "dependencies": {}
+}
