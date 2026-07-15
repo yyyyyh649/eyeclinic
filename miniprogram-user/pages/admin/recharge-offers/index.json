@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "充值优惠",
+  "usingComponents": {
+    "role-tabbar": "/components/role-tabbar/index"
+  }
+}

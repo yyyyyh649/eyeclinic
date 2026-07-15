@@ -1,3 +1,10 @@
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  margin: 20rpx;
+  padding: 24rpx;
+}
+
 .title {
   display: block;
   font-size: 30rpx;

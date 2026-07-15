@@ -1,0 +1,7 @@
+{
+  "name": "listRechargeOffers",
+  "version": "1.0.0",
+  "description": "查询启用的充值优惠套餐",
+  "main": "index.js",
+  "dependencies": {}
+}

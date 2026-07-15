@@ -1,0 +1,54 @@
+<view class="page">
+  <view class="header">
+    <text class="title">Banner管理</text>
+    <button class="btn-add" bindtap="openAdd">+ 添加Banner</button>
+  </view>
+  <view class="empty-tip" wx:if="{{!loading && list.length === 0}}">暂无Banner</view>
+  <block wx:for="{{list}}" wx:key="_id">
+    <view class="card {{item.enabled ? '' : 'disabled'}}">
+      <image class="banner-img" src="{{item.image_url}}" mode="aspectFill" wx:if="{{item.image_url}}" />
+      <view class="card-info">
+        <text class="info-text">链接: {{item.link || '无'}}</text>
+        <text class="info-text">类型: {{item.link_type || 'none'}}</text>
+        <text class="info-text">排序: {{item.sort}}</text>
+        <text class="info-text {{item.enabled ? '' : 'off'}}">{{item.enabled ? '已启用' : '已停用'}}</text>
+      </view>
+      <view class="card-actions">
+        <button class="btn-edit" size="mini" data-item="{{item}}" bindtap="openEdit">编辑</button>
+        <button class="btn-del" size="mini" data-id="{{item._id}}" bindtap="deleteBanner">删除</button>
+      </view>
+    </view>
+  </block>
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal" catchtap="">
+      <text class="modal-title">{{editingId ? '编辑Banner' : '添加Banner'}}</text>
+      <view class="form-item">
+        <text class="form-label">图片地址</text>
+        <input class="form-input" placeholder="https://..." value="{{form.image_url}}" data-field="image_url" bindinput="onInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">跳转链接</text>
+        <input class="form-input" placeholder="/pages/xxx/index" value="{{form.link}}" data-field="link" bindinput="onInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">链接类型</text>
+        <picker mode="selector" range="{{['none','page','web']}}" bindchange="onLinkTypeChange">
+          <view class="form-input picker">{{form.link_type}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">排序</text>
+        <input class="form-input" type="number" value="{{form.sort}}" bindinput="onSortInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">启用</text>
+        <switch checked="{{form.enabled}}" bindchange="onEnabledChange" />
+      </view>
+      <view class="modal-actions">
+        <button class="btn-cancel" bindtap="closeModal">取消</button>
+        <button class="btn-confirm" bindtap="saveBanner">保存</button>
+      </view>
+    </view>
+  </view>
+  <role-tabbar></role-tabbar>
+</view>

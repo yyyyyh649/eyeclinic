@@ -1,0 +1,63 @@
+<view class="page">
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索客户姓名/手机号/验光师" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" />
+    <button class="btn-search" bindtap="onSearch">搜索</button>
+  </view>
+
+  <view class="empty-tip" wx:if="{{!loading && list.length === 0}}">暂无验光记录</view>
+
+  <block wx:for="{{list}}" wx:key="_id">
+    <view class="card" bindtap="openDetail" data-item="{{item}}">
+      <view class="card-header">
+        <text class="customer-name">{{item.user.nickname || item.user.phone || '未知客户'}}</text>
+        <text class="exam-date">{{item.exam_date}}</text>
+      </view>
+      <view class="card-info">
+        <text class="info-text" wx:if="{{item.user.phone}}">📱 {{item.user.phone}}</text>
+        <text class="info-text" wx:if="{{item.staff_name}}">验光师: {{item.staff_name}}</text>
+      </view>
+      <view class="card-data">
+        <text class="data-text">L: {{item.left_eye.sph || '-'}} / {{item.left_eye.cyl || '-'}}</text>
+        <text class="data-text">R: {{item.right_eye.sph || '-'}} / {{item.right_eye.cyl || '-'}}</text>
+        <text class="data-text">PD: {{item.pd}}</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="modal-mask" wx:if="{{showDetail}}" bindtap="closeDetail">
+    <view class="modal" catchtap="">
+      <text class="modal-title">验光详情</text>
+      <view class="detail-section">
+        <text class="detail-label">客户</text>
+        <text class="detail-value">{{detail.user.nickname || detail.user.phone || '未知'}}</text>
+      </view>
+      <view class="detail-section">
+        <text class="detail-label">验光日期</text>
+        <text class="detail-value">{{detail.exam_date}}</text>
+      </view>
+      <view class="detail-section">
+        <text class="detail-label">验光师</text>
+        <text class="detail-value">{{detail.staff_name || '-'}}</text>
+      </view>
+      <view class="detail-section">
+        <text class="detail-label">左眼 (SPH/CYL/AXIS)</text>
+        <text class="detail-value">{{detail.left_eye.sph || '-'}} / {{detail.left_eye.cyl || '-'}} / {{detail.left_eye.axis || '-'}}</text>
+      </view>
+      <view class="detail-section">
+        <text class="detail-label">右眼 (SPH/CYL/AXIS)</text>
+        <text class="detail-value">{{detail.right_eye.sph || '-'}} / {{detail.right_eye.cyl || '-'}} / {{detail.right_eye.axis || '-'}}</text>
+      </view>
+      <view class="detail-section">
+        <text class="detail-label">瞳距 (PD)</text>
+        <text class="detail-value">{{detail.pd}}</text>
+      </view>
+      <view class="detail-section" wx:if="{{detail.note}}">
+        <text class="detail-label">备注</text>
+        <text class="detail-value">{{detail.note}}</text>
+      </view>
+      <button class="btn-close" bindtap="closeDetail">关闭</button>
+    </view>
+  </view>
+
+  <role-tabbar></role-tabbar>
+</view>

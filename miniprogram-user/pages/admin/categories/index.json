@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "分类管理",
+  "usingComponents": {
+    "role-tabbar": "/components/role-tabbar/index"
+  }
+}

@@ -1,0 +1,64 @@
+<view class="page">
+  <view class="card">
+    <text class="title">余额概览</text>
+    <view class="scope-tabs">
+      <block wx:for="{{scopeOptions}}" wx:key="value">
+        <text class="scope-tab {{scope === item.value ? 'active' : ''}}" data-scope="{{item.value}}" bindtap="onScopeChange">{{item.label}}</text>
+      </block>
+    </view>
+    <view class="stat-row">
+      <view class="stat-box">
+        <text class="stat-num">¥{{summary.totalBalance}}</text>
+        <text class="stat-label">客户余额总额</text>
+      </view>
+      <view class="stat-box blue">
+        <text class="stat-num">{{summary.positiveBalanceCount}}</text>
+        <text class="stat-label">有余额客户</text>
+      </view>
+    </view>
+    <view class="stat-row">
+      <view class="stat-box green">
+        <text class="stat-num">¥{{summary.topupTotal}}</text>
+        <text class="stat-label">充值总额</text>
+      </view>
+      <view class="stat-box orange">
+        <text class="stat-num">{{summary.topupCount}}</text>
+        <text class="stat-label">充值笔数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="title">余额排行 TOP10</text>
+    <view class="empty-tip" wx:if="{{topCustomers.length === 0}}">暂无余额数据</view>
+    <block wx:for="{{topCustomers}}" wx:key="_id">
+      <view class="rank-item" bindtap="goCustomerDetail" data-id="{{item._id}}">
+        <view class="rank-index {{index < 3 ? 'top' : ''}}">{{index + 1}}</view>
+        <view class="rank-info">
+          <text class="rank-name">{{item.nickname || item.phone || '未知客户'}}</text>
+          <text class="rank-phone" wx:if="{{item.phone}}">{{item.phone}}</text>
+        </view>
+        <text class="rank-balance">¥{{item.balance}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <text class="title">最近充值明细</text>
+    <view class="empty-tip" wx:if="{{recentTopups.length === 0}}">暂无充值记录</view>
+    <block wx:for="{{recentTopups}}" wx:key="_id">
+      <view class="topup-item">
+        <view class="topup-info">
+          <text class="topup-customer">{{item.customer ? (item.customer.nickname || item.customer.phone || '未知客户') : '未知客户'}}</text>
+          <text class="topup-time">{{item.created_at}}</text>
+        </view>
+        <view class="topup-right">
+          <text class="topup-amount">+¥{{item.amount}}</text>
+          <text class="topup-remark">{{item.remark || '-'}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <role-tabbar></role-tabbar>
+</view>

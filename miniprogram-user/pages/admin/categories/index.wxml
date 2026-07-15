@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="header">
+    <text class="title">分类管理</text>
+    <button class="btn-add" bindtap="openAdd">+ 添加分类</button>
+  </view>
+  <view class="empty-tip" wx:if="{{!loading && list.length === 0}}">暂无分类</view>
+  <block wx:for="{{list}}" wx:key="_id">
+    <view class="card {{item.enabled ? '' : 'disabled'}}">
+      <view class="card-main">
+        <text class="cat-name">{{item.name}}</text>
+        <text class="cat-meta">排序: {{item.sort}}</text>
+      </view>
+      <text class="cat-status {{item.enabled ? '' : 'off'}}">{{item.enabled ? '已启用' : '已停用'}}</text>
+      <view class="card-actions">
+        <button class="btn-edit" size="mini" data-item="{{item}}" bindtap="openEdit">编辑</button>
+        <button class="btn-del" size="mini" data-id="{{item._id}}" bindtap="deleteCategory">删除</button>
+      </view>
+    </view>
+  </block>
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal" catchtap="">
+      <text class="modal-title">{{editingId ? '编辑分类' : '添加分类'}}</text>
+      <view class="form-item">
+        <text class="form-label">分类名称</text>
+        <input class="form-input" value="{{form.name}}" data-field="name" bindinput="onInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">排序</text>
+        <input class="form-input" type="number" value="{{form.sort}}" bindinput="onSortInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">启用</text>
+        <switch checked="{{form.enabled}}" bindchange="onEnabledChange" />
+      </view>
+      <view class="modal-actions">
+        <button class="btn-cancel" bindtap="closeModal">取消</button>
+        <button class="btn-confirm" bindtap="saveCategory">保存</button>
+      </view>
+    </view>
+  </view>
+  <role-tabbar></role-tabbar>
+</view>

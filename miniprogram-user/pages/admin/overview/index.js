@@ -29,6 +29,14 @@ Page({
     }
   },
 
+  goStaffManage() { wx.navigateTo({ url: '/pages/admin/staffs/index' }); },
+  goRechargeOfferManage() { wx.navigateTo({ url: '/pages/admin/recharge-offers/index' }); },
+  goPrizeManage() { wx.navigateTo({ url: '/pages/admin/prizes/index' }); },
+  goArchives() { wx.navigateTo({ url: '/pages/admin/archives/index' }); },
+  goBalanceReport() { wx.navigateTo({ url: '/pages/admin/balance-report/index' }); },
+  goBannerManage() { wx.navigateTo({ url: '/pages/admin/banners/index' }); },
+  goProductManage() { wx.navigateTo({ url: '/pages/admin/products/index' }); },
+  goCategoryManage() { wx.navigateTo({ url: '/pages/admin/categories/index' }); },
   goSelfCheck() {
     wx.navigateTo({ url: '/pages/self-check/index' });
   }

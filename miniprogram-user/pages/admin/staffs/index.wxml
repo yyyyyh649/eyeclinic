@@ -1,0 +1,66 @@
+<view class="page">
+  <view class="header">
+    <text class="title">店员列表</text>
+    <button class="btn-add" bindtap="openAdd" wx:if="{{!loading}}">+ 添加店员</button>
+  </view>
+
+  <view class="empty-tip" wx:if="{{!loading && list.length === 0}}">暂无店员数据</view>
+
+  <block wx:for="{{list}}" wx:key="_id">
+    <view class="card">
+      <view class="card-header">
+        <text class="staff-name">{{item.name}}</text>
+        <text class="role-tag {{item.role === 'owner' ? 'owner' : ''}}">{{item.role === 'owner' ? '店长' : '店员'}}</text>
+      </view>
+      <view class="card-info">
+        <text class="info-text" wx:if="{{item.phone}}">📱 {{item.phone}}</text>
+        <text class="info-text">🏪 {{item.store_id}}</text>
+        <text class="info-text {{item.status === 0 ? 'disabled' : ''}}">{{item.status === 0 ? '已禁用' : '正常'}}</text>
+      </view>
+      <view class="card-actions">
+        <button class="btn-edit" size="mini" data-item="{{item}}" bindtap="openEdit">编辑</button>
+        <button class="btn-del" size="mini" data-id="{{item._id}}" bindtap="deleteStaff">删除</button>
+      </view>
+    </view>
+  </block>
+
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal" catchtap="">
+      <text class="modal-title">{{editingId ? '编辑店员' : '添加店员'}}</text>
+      <view class="form-item" wx:if="{{!editingId}}">
+        <text class="form-label">OpenID</text>
+        <input class="form-input" placeholder="微信 openid" value="{{form.openid}}" data-field="openid" bindinput="onInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">姓名</text>
+        <input class="form-input" placeholder="店员姓名" value="{{form.name}}" data-field="name" bindinput="onInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">手机号</text>
+        <input class="form-input" placeholder="手机号（选填）" value="{{form.phone}}" data-field="phone" bindinput="onInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">角色</text>
+        <picker mode="selector" range="{{roleOptions}}" range-key="label" bindchange="onRoleChange">
+          <view class="form-input picker">{{roleOptions[0].label}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">门店</text>
+        <picker mode="selector" range="{{stores}}" range-key="name" bindchange="onStoreChange">
+          <view class="form-input picker">{{form.store_id}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">启用</text>
+        <switch checked="{{form.status === 1}}" bindchange="onStatusChange" />
+      </view>
+      <view class="modal-actions">
+        <button class="btn-cancel" bindtap="closeModal">取消</button>
+        <button class="btn-confirm" bindtap="saveStaff">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <role-tabbar></role-tabbar>
+</view>

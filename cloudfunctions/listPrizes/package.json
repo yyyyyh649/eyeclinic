@@ -1,0 +1,7 @@
+{
+  "name": "listPrizes",
+  "version": "1.0.0",
+  "description": "查询启用的抽奖奖品池",
+  "main": "index.js",
+  "dependencies": {}
+}

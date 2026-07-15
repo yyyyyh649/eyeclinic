@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="header">
+    <text class="title">抽奖奖品池</text>
+    <button class="btn-add" bindtap="openAdd">+ 添加奖品</button>
+  </view>
+  <view class="empty-tip" wx:if="{{!loading && list.length === 0}}">暂无奖品</view>
+  <block wx:for="{{list}}" wx:key="_id">
+    <view class="card {{item.enabled ? '' : 'disabled'}}">
+      <view class="card-main">
+        <text class="prize-icon">{{item.icon || '🎁'}}</text>
+        <view class="prize-info">
+          <text class="prize-name">{{item.name}}</text>
+          <text class="prize-prob">中奖概率: {{item.probability * 100}}%</text>
+        </view>
+      </view>
+      <view class="card-meta">
+        <text class="meta-text">库存: {{item.stock === -1 || item.stock === undefined ? '不限' : item.stock}}</text>
+        <text class="meta-text">排序: {{item.sort}}</text>
+        <text class="meta-text {{item.enabled ? '' : 'off'}}">{{item.enabled ? '已启用' : '已停用'}}</text>
+      </view>
+      <view class="card-actions">
+        <button class="btn-edit" size="mini" data-item="{{item}}" bindtap="openEdit">编辑</button>
+        <button class="btn-del" size="mini" data-id="{{item._id}}" bindtap="deletePrize">删除</button>
+      </view>
+    </view>
+  </block>
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal" catchtap="">
+      <text class="modal-title">{{editingId ? '编辑奖品' : '添加奖品'}}</text>
+      <view class="form-item">
+        <text class="form-label">奖品图标</text>
+        <input class="form-input" placeholder="🎁" value="{{form.icon}}" data-field="icon" bindinput="onInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">奖品名称</text>
+        <input class="form-input" placeholder="如：免费验光券" value="{{form.name}}" data-field="name" bindinput="onInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">中奖概率（0~1，如 0.1 表示 10%）</text>
+        <input class="form-input" type="digit" placeholder="0.1" value="{{form.probability}}" data-field="probability" bindinput="onNumberInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">库存（-1 为不限）</text>
+        <input class="form-input" type="number" value="{{form.stock === -1 ? '' : form.stock}}" bindinput="onStockInput" placeholder="-1" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">排序</text>
+        <input class="form-input" type="number" value="{{form.sort}}" bindinput="onSortInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">启用</text>
+        <switch checked="{{form.enabled}}" bindchange="onEnabledChange" />
+      </view>
+      <view class="modal-actions">
+        <button class="btn-cancel" bindtap="closeModal">取消</button>
+        <button class="btn-confirm" bindtap="savePrize">保存</button>
+      </view>
+    </view>
+  </view>
+  <role-tabbar></role-tabbar>
+</view>

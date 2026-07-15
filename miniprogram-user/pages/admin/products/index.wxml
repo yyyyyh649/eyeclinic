@@ -1,0 +1,67 @@
+<view class="page">
+  <view class="header">
+    <text class="title">商品管理</text>
+    <button class="btn-add" bindtap="openAdd">+ 添加商品</button>
+  </view>
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索商品名称" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" />
+    <button class="btn-search" bindtap="onSearch">搜索</button>
+  </view>
+  <view class="empty-tip" wx:if="{{!loading && list.length === 0}}">暂无商品</view>
+  <block wx:for="{{list}}" wx:key="_id">
+    <view class="card {{item.status === 'off' ? 'disabled' : ''}}">
+      <view class="card-main">
+        <image class="product-img" src="{{item.coverImage}}" mode="aspectFill" wx:if="{{item.coverImage}}" />
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-sub" wx:if="{{item.subtitle}}">{{item.subtitle}}</text>
+          <text class="product-price">¥{{item.price}}</text>
+        </view>
+      </view>
+      <view class="card-actions">
+        <button class="btn-edit" size="mini" data-item="{{item}}" bindtap="openEdit">编辑</button>
+        <button class="btn-del" size="mini" data-id="{{item._id}}" bindtap="deleteProduct">删除</button>
+      </view>
+    </view>
+  </block>
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal" catchtap="">
+      <text class="modal-title">{{editingId ? '编辑商品' : '添加商品'}}</text>
+      <view class="form-item">
+        <text class="form-label">商品名称</text>
+        <input class="form-input" value="{{form.name}}" data-field="name" bindinput="onInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">封面图地址</text>
+        <input class="form-input" placeholder="https://..." value="{{form.coverImage}}" data-field="coverImage" bindinput="onInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">副标题</text>
+        <input class="form-input" value="{{form.subtitle}}" data-field="subtitle" bindinput="onInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">分类</text>
+        <picker mode="selector" range="{{categories}}" range-key="name" bindchange="onCategoryChange">
+          <view class="form-input picker">{{form.category_id || '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">价格（元）</text>
+        <input class="form-input" type="digit" value="{{form.price}}" data-field="price" bindinput="onNumberInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">排序</text>
+        <input class="form-input" type="number" value="{{form.sort}}" data-field="sort" bindinput="onNumberInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">上架</text>
+        <switch checked="{{form.status === 'on'}}" bindchange="onStatusChange" />
+      </view>
+      <view class="modal-actions">
+        <button class="btn-cancel" bindtap="closeModal">取消</button>
+        <button class="btn-confirm" bindtap="saveProduct">保存</button>
+      </view>
+    </view>
+  </view>
+  <role-tabbar></role-tabbar>
+</view>

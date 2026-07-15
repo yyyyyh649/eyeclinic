@@ -41,6 +41,63 @@
 </view>
 
 <view class="card">
+  <text class="title">内容运营</text>
+  <view class="tools-row">
+    <view class="tool-item" bindtap="goBannerManage">
+      <text class="tool-icon">🖼️</text>
+      <text class="tool-text">Banner 管理</text>
+    </view>
+    <view class="tool-item" bindtap="goProductManage">
+      <text class="tool-icon">🛍️</text>
+      <text class="tool-text">商品管理</text>
+    </view>
+    <view class="tool-item" bindtap="goCategoryManage">
+      <text class="tool-icon">📂</text>
+      <text class="tool-text">分类管理</text>
+    </view>
+  </view>
+</view>
+
+<view class="card">
+  <text class="title">权限管理</text>
+  <view class="tools-row">
+    <view class="tool-item" bindtap="goStaffManage">
+      <text class="tool-icon">👥</text>
+      <text class="tool-text">店员管理</text>
+    </view>
+  </view>
+</view>
+
+<view class="card">
+  <text class="title">营销中心</text>
+  <view class="tools-row">
+    <view class="tool-item" bindtap="goRechargeOfferManage">
+      <text class="tool-icon">💎</text>
+      <text class="tool-text">充值优惠</text>
+    </view>
+    <view class="tool-item" bindtap="goPrizeManage">
+      <text class="tool-icon">🎁</text>
+      <text class="tool-text">奖品管理</text>
+    </view>
+  </view>
+</view>
+
+<view class="card">
+  <text class="title">业务数据</text>
+  <view class="tools-row">
+    <view class="tool-item" bindtap="goArchives">
+      <text class="tool-icon">📋</text>
+      <text class="tool-text">验光记录</text>
+    </view>
+    <view class="tool-item" bindtap="goBalanceReport">
+      <text class="tool-icon">💳</text>
+      <text class="tool-text">余额报表</text>
+    </view>
+  </view>
+</view>
+
+<view class="card">
+  <text class="title">系统工具</text>
   <view class="tools-row">
     <view class="tool-item" bindtap="goSelfCheck">
       <text class="tool-icon">🔧</text>

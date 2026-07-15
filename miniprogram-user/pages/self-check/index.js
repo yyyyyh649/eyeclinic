@@ -32,7 +32,17 @@ const REQUIRED_FUNCTIONS = [
   'lottery',
   'qrcode',
   'verify',
-  'staffRecharge'
+  'staffRecharge',
+  'adminStaff',
+  'adminRechargeOffer',
+  'adminPrize',
+  'adminArchives',
+  'adminBalanceReport',
+  'adminBanner',
+  'adminProduct',
+  'adminCategory',
+  'listPrizes',
+  'listRechargeOffers'
 ];
 
 const OPTIONAL_FUNCTIONS = ['appointment', 'member', 'notify'];
@@ -135,7 +145,17 @@ Page({
       lottery: { action: 'checkToday' },
       qrcode: { action: 'generate' },
       verify: { action: 'getRecentVerifyRecords' },
-      staffRecharge: { action: 'searchCustomer', phone: '13800138000' }
+      staffRecharge: { action: 'searchCustomer', phone: '13800138000' },
+      adminStaff: { action: 'list' },
+      adminRechargeOffer: { action: 'list' },
+      adminPrize: { action: 'list' },
+      adminArchives: { action: 'list' },
+      adminBalanceReport: {},
+      adminBanner: { action: 'list' },
+      adminProduct: { action: 'list' },
+      adminCategory: { action: 'list' },
+      listPrizes: {},
+      listRechargeOffers: {}
     };
 
     for (const name of REQUIRED_FUNCTIONS.slice(1)) {
