@@ -1,0 +1,7 @@
+{
+  "name": "adminStaff",
+  "version": "1.0.0",
+  "description": "店员管理",
+  "main": "index.js",
+  "dependencies": {}
+}

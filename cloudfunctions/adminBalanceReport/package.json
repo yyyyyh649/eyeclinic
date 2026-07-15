@@ -1,0 +1,7 @@
+{
+  "name": "adminBalanceReport",
+  "version": "1.0.0",
+  "description": "余额报表",
+  "main": "index.js",
+  "dependencies": {}
+}

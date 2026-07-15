@@ -1,0 +1,7 @@
+{
+  "name": "adminArchives",
+  "version": "1.0.0",
+  "description": "验光记录管理",
+  "main": "index.js",
+  "dependencies": {}
+}

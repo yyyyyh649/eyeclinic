@@ -1,0 +1,7 @@
+{
+  "name": "adminBanner",
+  "version": "1.0.0",
+  "description": "Banner 管理",
+  "main": "index.js",
+  "dependencies": {}
+}

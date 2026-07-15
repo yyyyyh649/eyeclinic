@@ -1,0 +1,7 @@
+{
+  "name": "adminProduct",
+  "version": "1.0.0",
+  "description": "商品管理",
+  "main": "index.js",
+  "dependencies": {}
+}

@@ -1,0 +1,7 @@
+{
+  "name": "adminPrize",
+  "version": "1.0.0",
+  "description": "奖品管理",
+  "main": "index.js",
+  "dependencies": {}
+}

@@ -16,7 +16,16 @@ const COLLECTIONS = {
   banners: 'banners',
   stores: 'stores',
   sign_logs: 'sign_logs',
-  exchange_logs: 'exchange_logs'
+  exchange_logs: 'exchange_logs',
+  point_rewards: 'point_rewards',
+  reviews: 'reviews',
+  system_config: 'system_config',
+  lottery_records: 'lottery_records',
+  qrcode_tokens: 'qrcode_tokens',
+  verify_records: 'verify_records',
+  consume_records: 'consume_records',
+  recharge_offers: 'recharge_offers',
+  prizes: 'prizes'
 };
 
 const STORE_IDS = ['store_001', 'store_002'];

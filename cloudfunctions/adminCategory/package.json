@@ -1,0 +1,7 @@
+{
+  "name": "adminCategory",
+  "version": "1.0.0",
+  "description": "分类管理",
+  "main": "index.js",
+  "dependencies": {}
+}

@@ -1,0 +1,7 @@
+{
+  "name": "adminRechargeOffer",
+  "version": "1.0.0",
+  "description": "充值优惠管理",
+  "main": "index.js",
+  "dependencies": {}
+}
