@@ -7,8 +7,29 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 const _ = db.command;
 
+// 密码哈希参数（PBKDF2 + 随机盐，sha512，10000 次迭代）
+const PBKDF2_ITERATIONS = 10000;
+const PBKDF2_KEYLEN = 64;
+
+// 哈希密码，返回 "salt:hash"
 function hashPassword(password) {
-  return crypto.createHash('sha256').update(password + 'opticshop_salt').digest('hex');
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.pbkdf2Sync(password, salt, PBKDF2_ITERATIONS, PBKDF2_KEYLEN, 'sha512').toString('hex');
+  return `${salt}:${hash}`;
+}
+
+// 验证密码（恒定时间比较，防时序攻击）
+function verifyHashedPassword(password, stored) {
+  if (!stored || typeof stored !== 'string') return false;
+  const parts = stored.split(':');
+  if (parts.length !== 2) return false;
+  const [salt, hash] = parts;
+  const verifyHash = crypto.pbkdf2Sync(password, salt, PBKDF2_ITERATIONS, PBKDF2_KEYLEN, 'sha512').toString('hex');
+  try {
+    return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(verifyHash, 'hex'));
+  } catch (e) {
+    return false;
+  }
 }
 
 function generateToken() {
@@ -50,16 +71,17 @@ async function verifyPassword(openid, password) {
   }
 
   const user = users.data[0];
-  const hashedPassword = hashPassword(password);
 
+  // 首次验证时设置密码（用强哈希），之后用恒定时间比对校验
   if (!user.paymentPassword) {
+    const hashedPassword = hashPassword(password);
     await db.collection(COLLECTIONS.users).doc(user._id).update({
       data: { paymentPassword: hashedPassword }
     });
     return { success: true, message: '已设置并验证成功', firstSet: true };
   }
 
-  if (user.paymentPassword !== hashedPassword) {
+  if (!verifyHashedPassword(password, user.paymentPassword)) {
     return { success: false, message: '密码错误' };
   }
 
